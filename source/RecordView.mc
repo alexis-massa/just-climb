@@ -11,24 +11,17 @@ import Toybox.WatchUi;
 // Global so the app can save it on exit.
 var session as ActivityRecording.Session?;
 
-function saveSession() as Void {
+function endSession(save as Boolean) as Void {
     var s = $.session;
     if (s != null) {
         if (s.isRecording()) {
             s.stop();
         }
-        s.save();
-        $.session = null;
-    }
-}
-
-function discardSession() as Void {
-    var s = $.session;
-    if (s != null) {
-        if (s.isRecording()) {
-            s.stop();
+        if (save) {
+            s.save();
+        } else {
+            s.discard();
         }
-        s.discard();
         $.session = null;
     }
 }
@@ -64,8 +57,7 @@ class RecordView extends WatchUi.View {
             // Search before START, like built-in activities. The session only records
             // positions while GPS runs, so it stays on until a fix during recording.
             _gps = :searching;
-            Position.enableLocationEvents(Position.LOCATION_CONTINUOUS, method(:onPosition));
-            _gpsTimeout.start(method(:gpsTimedOut), 5 * 60 * 1000, false);
+            startGps();
         }
     }
 
@@ -114,11 +106,14 @@ class RecordView extends WatchUi.View {
         }
         ($.session as ActivityRecording.Session).start();
         if (_gps == :searching || _gps == :ready) {
-            // (Re)arm in case the pre-start search timed out while waiting for START.
-            Position.enableLocationEvents(Position.LOCATION_CONTINUOUS, method(:onPosition));
-            _gpsTimeout.stop();
-            _gpsTimeout.start(method(:gpsTimedOut), 5 * 60 * 1000, false);
+            startGps(); // re-arm: the pre-start search may have timed out while waiting
         }
+    }
+
+    private function startGps() as Void {
+        Position.enableLocationEvents(Position.LOCATION_CONTINUOUS, method(:onPosition));
+        _gpsTimeout.stop();
+        _gpsTimeout.start(method(:gpsTimedOut), 5 * 60 * 1000, false);
     }
 
     function onPosition(info as Position.Info) as Void {
@@ -226,7 +221,7 @@ class StopMenuDelegate extends WatchUi.Menu2InputDelegate {
     function onSelect(item as MenuItem) as Void {
         var id = item.getId();
         if (id == :save) {
-            $.saveSession();
+            $.endSession(true);
             System.exit();
         } else if (id == :resume) {
             ($.session as ActivityRecording.Session).start();
@@ -245,7 +240,7 @@ class DiscardDelegate extends WatchUi.ConfirmationDelegate {
 
     function onResponse(response as Confirm) as Boolean {
         if (response == WatchUi.CONFIRM_YES) {
-            $.discardSession();
+            $.endSession(false);
             System.exit();
         }
         return true;

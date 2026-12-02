@@ -69,13 +69,15 @@ On a second computer, copy `~/garmin/developer_key.der` over (USB stick, passwor
 Build for the Venu:
 
 ```bash
-monkeyc -d venu -f monkey.jungle -y ~/garmin/developer_key.der -o bin/just-climb.prg
+monkeyc -d venu -f monkey.jungle -y ~/garmin/developer_key.der -o bin/just-climb.prg -l 3
 ```
+
+`-l 3` turns on strict type checking, the same level CI uses.
 
 Run the unit tests in the simulator:
 
 ```bash
-monkeyc -d venu -f monkey.jungle -y ~/garmin/developer_key.der -o bin/test.prg --unit-test
+monkeyc -d venu -f monkey.jungle -y ~/garmin/developer_key.der -o bin/test.prg -l 3 --unit-test
 connectiq &
 monkeydo bin/test.prg venu /t
 ```
@@ -93,6 +95,8 @@ connectiq &
 monkeydo bin/just-climb.prg venu
 ```
 
+Releases: publish a GitHub release and the `Release` workflow attaches `just-climb.prg` to it.
+
 Install on a real watch: copy `bin/just-climb.prg` to `GARMIN/APPS` on the watch (see the [README](../README.md#install)).
 
 ## Project layout
@@ -107,6 +111,6 @@ Install on a real watch: copy `bin/just-climb.prg` to `GARMIN/APPS` on the watch
 ## Known platform limits (original Venu, API 3.3)
 
 - `Activity.SPORT_ROCK_CLIMBING` (31) is available.
-- `SUB_SPORT_INDOOR_CLIMBING` (68) and `SUB_SPORT_BOULDERING` (69) only exist from API 4.1.6. We pass the raw numbers instead. Whether the Venu firmware accepts them is **not yet tested on a device**.
+- `SUB_SPORT_INDOOR_CLIMBING` (68) and `SUB_SPORT_BOULDERING` (69) only exist from API 4.1.6. We pass the raw numbers instead. The Venu accepts 69 (tested); 68 is not tested yet. If the watch rejects one, the app falls back to generic climbing.
 - The session `:name` shows as the Garmin Connect title only with the "Location & Device Activity Name" display preference. Max 15 characters.
 - A `LOCATION_ONE_SHOT` fix is **not** written to the activity (tested on a Venu). Outdoor climbs keep GPS on until the first usable fix, 5 minutes at most.

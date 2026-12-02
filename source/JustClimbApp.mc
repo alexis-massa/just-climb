@@ -10,7 +10,7 @@ class JustClimbApp extends Application.AppBase {
 
     // Save rather than lose a climb if the app is closed mid-session.
     function onStop(state as Dictionary?) as Void {
-        $.saveSession();
+        $.endSession(true);
     }
 
     function getInitialView() as [Views] or [Views, InputDelegates] {

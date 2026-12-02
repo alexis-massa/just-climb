@@ -4,7 +4,7 @@ A dead-simple climbing recorder for Garmin watches.
 
 Pick what you're doing, press start, climb, press stop. The activity is saved to Garmin Connect and synced to Strava like any other workout. No grades, no attempts, no route logging.
 
-> **Status: in development.** There is no release yet. The first target is the original Garmin **Venu**.
+> **Status: early.** Works on the original Garmin **Venu**. Other watches are not supported yet.
 
 ## What it does
 
@@ -14,10 +14,12 @@ Pick what you're doing, press start, climb, press stop. The activity is saved to
    - **Outdoor Boulder**
    - **Indoor Lead**
    - **Outdoor Lead**
-3. Press **Start**. The watch shows the elapsed time and your heart rate.
-4. Press **Stop**, then **Save** or **Discard**.
+3. Press the **top button** to start. The screen shows the time of day, the timer, your heart rate, calories and, on lead climbs, metres climbed.
+4. Press the **top button** again, then **Save**, **Resume** or **Discard**.
 
-Outdoor activities turn GPS on at the start, only until the watch knows where you are (5 minutes at most), then turn it off to save battery.
+Screen taps are ignored while you climb, and the bottom button can't close the app once the timer has started.
+
+Outdoor activities search for GPS as soon as you pick them. The watch vibrates and shows **GPS ready** when it has found you. GPS turns off once your position is saved (5 minutes at most), to save battery.
 
 ## What you get in Garmin Connect and Strava
 
@@ -34,8 +36,6 @@ Strava does not take this title: it names the activity itself (for example "Lunc
 
 ## Install
 
-> Not available yet. These steps will apply to the first release.
-
 1. Download `just-climb.prg` from the [Releases page](https://github.com/alexis-massa/just-climb/releases).
 2. Plug your watch into a computer with its USB cable.
    - **Windows:** the watch appears as a drive in File Explorer.
@@ -50,7 +50,7 @@ To uninstall, delete the file from `GARMIN/APPS`.
 
 | Watch              | Status  |
 |--------------------|---------|
-| Venu (2019)        | Planned |
+| Venu (2019)        | Works   |
 
 Want your watch added? [Open an issue](https://github.com/alexis-massa/just-climb/issues).
 
