@@ -45,6 +45,7 @@ class RecordView extends WatchUi.View {
 
     private var _climb as Climbs.Climb;
     private var _timer as Timer.Timer = new Timer.Timer();
+    private var _gpsTimeout as Timer.Timer = new Timer.Timer();
 
     function initialize(climb as Climbs.Climb) {
         View.initialize();
@@ -96,11 +97,22 @@ class RecordView extends WatchUi.View {
         }
         ($.session as ActivityRecording.Session).start();
         if (_climb.gps) {
-            Position.enableLocationEvents(Position.LOCATION_ONE_SHOT, method(:onPosition));
+            // A one-shot fix is not written to the activity; the session only records
+            // positions while GPS runs, so keep it on until a good fix, 5 min at most.
+            Position.enableLocationEvents(Position.LOCATION_CONTINUOUS, method(:onPosition));
+            _gpsTimeout.start(method(:stopGps), 5 * 60 * 1000, false);
         }
     }
 
     function onPosition(info as Position.Info) as Void {
+        if (info.accuracy >= Position.QUALITY_USABLE) {
+            stopGps();
+        }
+    }
+
+    function stopGps() as Void {
+        _gpsTimeout.stop();
+        Position.enableLocationEvents(Position.LOCATION_DISABLE, null);
     }
 
     function onUpdate(dc as Dc) as Void {

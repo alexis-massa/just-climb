@@ -109,4 +109,4 @@ Install on a real watch: copy `bin/just-climb.prg` to `GARMIN/APPS` on the watch
 - `Activity.SPORT_ROCK_CLIMBING` (31) is available.
 - `SUB_SPORT_INDOOR_CLIMBING` (68) and `SUB_SPORT_BOULDERING` (69) only exist from API 4.1.6. We pass the raw numbers instead. Whether the Venu firmware accepts them is **not yet tested on a device**.
 - The session `:name` shows as the Garmin Connect title only with the "Location & Device Activity Name" display preference. Max 15 characters.
-- Whether a one-shot GPS fix ends up in the saved activity is **not yet tested on a device**.
+- A `LOCATION_ONE_SHOT` fix is **not** written to the activity (tested on a Venu). Outdoor climbs keep GPS on until the first usable fix, 5 minutes at most.
