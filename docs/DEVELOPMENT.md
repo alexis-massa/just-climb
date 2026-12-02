@@ -66,8 +66,6 @@ On a second computer, copy `~/garmin/developer_key.der` over (USB stick, passwor
 
 ## 3. Build, test, run
 
-> The app source does not exist yet. These commands are the plan.
-
 Build for the Venu:
 
 ```bash
@@ -82,6 +80,12 @@ connectiq &
 monkeydo bin/test.prg venu /t
 ```
 
+Or run the tests without installing the SDK, using the same community image as CI ([matco/connectiq-tester](https://github.com/matco/connectiq-tester)):
+
+```bash
+docker run --rm -v "$PWD":/app -w /app ghcr.io/matco/connectiq-tester:latest venu
+```
+
 Run the app in the simulator:
 
 ```bash
@@ -90,6 +94,15 @@ monkeydo bin/just-climb.prg venu
 ```
 
 Install on a real watch: copy `bin/just-climb.prg` to `GARMIN/APPS` on the watch (see the [README](../README.md#install)).
+
+## Project layout
+
+| Path | What |
+|------|------|
+| `source/Climbs.mc` | The four climb types: name, FIT sub-sport, GPS on/off |
+| `source/JustClimbApp.mc` | App entry and the climb picker menu |
+| `source/RecordView.mc` | Timer/heart-rate screen, recording, Save/Resume/Discard |
+| `tests/Tests.mc` | Unit tests (`(:test)` functions, stripped from release builds) |
 
 ## Known platform limits (original Venu, API 3.3)
 
