@@ -37,3 +37,12 @@ function formatsDuration(logger as Logger) as Boolean {
     Test.assert(formatDuration(3723000).equals("1:02:03"));
     return true;
 }
+
+(:test)
+function formatsClock(logger as Logger) as Boolean {
+    Test.assert(formatClock(14, 5, true).equals("14:05"));
+    Test.assert(formatClock(14, 5, false).equals("2:05"));
+    Test.assert(formatClock(0, 30, false).equals("12:30"));
+    Test.assert(formatClock(12, 0, false).equals("12:00"));
+    return true;
+}
