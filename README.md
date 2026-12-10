@@ -1,5 +1,11 @@
 # just-climb
 
+**Press start. Send it. That's it.**
+
+<p align="center">
+  <img src="just-climb.jpeg" alt="just-climb running on a Garmin Venu during an Indoor Boulder session: time of day, timer, heart rate and calories" width="320">
+</p>
+
 A dead-simple climbing recorder for Garmin watches.
 
 Pick what you're doing, press start, climb, press stop. The activity is saved to Garmin Connect and synced to Strava like any other workout. No grades, no attempts, no route logging.
